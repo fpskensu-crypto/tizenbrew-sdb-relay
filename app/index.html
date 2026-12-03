@@ -1,0 +1,40 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1920, initial-scale=1">
+  <title>SDB Relay</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #0e1116; color: #e6edf3;
+      font-family: -apple-system, "Segoe UI", Roboto, sans-serif; }
+    .wrap { display: flex; flex-direction: column; align-items: center;
+      justify-content: center; height: 100%; text-align: center; padding: 4vh; }
+    h1 { font-size: 3.2vw; margin: 0 0 1vh; }
+    .dot { color: #3fb950; }
+    code { background: #161b22; padding: .3em .6em; border-radius: 8px;
+      font-size: 1.6vw; color: #79c0ff; }
+    p { font-size: 1.5vw; line-height: 1.6; max-width: 70vw; color: #9da7b3; }
+    .big { font-size: 1.9vw; color: #e6edf3; margin: 2vh 0; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1><span class="dot">&#9679;</span> SDB Relay running</h1>
+    <p class="big">The dev PC can now connect while Host&nbsp;PC&nbsp;IP stays <code>127.0.0.1</code>.</p>
+    <p>On the PC:<br><code id="cmd">sdb connect &lt;tv-ip&gt;:26666</code></p>
+    <p>This page is just status. The relay lives in the background NodeJS
+       service (<code>service.js</code>), forwarding <code>:26666</code> to the
+       TV's own <code>127.0.0.1:26101</code> sdb daemon. Keep TizenBrew open to
+       keep the relay alive.</p>
+  </div>
+  <script>
+    // Fill in the TV's LAN IP if we can read it from the URL/host; harmless if not.
+    try {
+      var host = location.hostname;
+      if (host && host !== 'localhost' && host !== '127.0.0.1') {
+        document.getElementById('cmd').textContent = 'sdb connect ' + host + ':26666';
+      }
+    } catch (e) {}
+  </script>
+</body>
+</html>
