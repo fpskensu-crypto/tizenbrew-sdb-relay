@@ -6,54 +6,28 @@
   <title>SDB Relay</title>
   <style>
     html, body { margin:0; padding:0; width:100%; height:100%;
-      background:#0e1116; color:#e6edf3;
-      font-family:Arial, "Segoe UI", sans-serif; }
-    .wrap { box-sizing:border-box; width:100%; min-height:100%;
-      padding:5% 8%; text-align:center; }
+      background:#0e1116; color:#e6edf3; font-family:Arial, sans-serif; }
+    .wrap { box-sizing:border-box; width:100%; min-height:100%; padding:5% 8%; text-align:center; }
     h1 { font-size:52px; margin:0 0 20px; color:#ffffff; }
     .dot { color:#3fb950; }
-    .lead { font-size:32px; line-height:1.5; margin:0 0 20px; color:#e6edf3; }
-    .cmd { display:inline-block; font-family:"Courier New", monospace;
-      font-size:30px; color:#79c0ff; background:#161b22;
-      padding:14px 22px; border-radius:10px; margin:6px 0 20px; }
-    #back { font:inherit; font-size:30px; color:#0e1116; background:#3fb950;
-      border:4px solid transparent; border-radius:10px; padding:16px 32px;
-      margin:4px 0 18px; cursor:pointer; }
-    #back:focus { border-color:#ffffff; outline:none; }
-    .note { font-size:23px; line-height:1.5; color:#9da7b3; margin:0 auto; max-width:1100px; }
+    .lead { font-size:32px; line-height:1.5; margin:0 0 20px; }
+    .cmd { display:inline-block; font-family:"Courier New", monospace; font-size:30px;
+      color:#79c0ff; background:#161b22; padding:14px 22px; border-radius:10px; margin:6px 0 24px; }
+    .note { font-size:26px; line-height:1.6; color:#f2c94c; margin:0 auto 10px; max-width:1100px; }
+    .sub { font-size:22px; line-height:1.5; color:#9da7b3; margin:0 auto; max-width:1100px; }
     code { color:#79c0ff; }
   </style>
 </head>
 <body>
   <div class="wrap">
     <h1><span class="dot">&#9679;</span> SDB Relay running</h1>
-    <p class="lead">Relay is up. Returning to TizenBrew&hellip;</p>
+    <p class="lead">Dev PC can connect while Host&nbsp;PC&nbsp;IP stays <code>127.0.0.1</code>.</p>
     <div class="cmd">sdb connect 192.168.1.176:26666</div>
-    <div><button id="back" autofocus>&#8592; Back to TizenBrew now</button></div>
-    <p class="note">The relay runs in the background service and keeps running after
-      this page closes. This page returns to TizenBrew's home automatically. To
-      reconnect later just relaunch "SDB Relay" — you won't get stuck here.</p>
+    <p class="note">To leave this page, press the TV <b>HOME</b> button &mdash; the relay keeps running.</p>
+    <p class="sub">Do <b>not</b> press Back/Return here: on this TV that unloads the module and
+      stops the relay. Home backgrounds it and the background service keeps forwarding.</p>
   </div>
-  <script>
-    (function () {
-      var done = false;
-      function goBack() {
-        if (done) { return; } done = true;
-        try { window.history.back(); } catch (e) {}
-      }
-      var btn = document.getElementById('back');
-      if (btn) { try { btn.focus(); } catch (e) {} btn.onclick = goBack; }
-      // Samsung remote: Return/Back=10009, Exit=10182, 461; desktop Esc=27, Backspace=8; OK=13.
-      document.addEventListener('keydown', function (e) {
-        var c = e.keyCode;
-        if (c === 10009 || c === 10182 || c === 461 || c === 27 || c === 8 || c === 13) {
-          try { e.preventDefault(); } catch (x) {}
-          goBack();
-        }
-      }, false);
-      // Auto-return so the page never traps the user (service keeps running).
-      setTimeout(goBack, 2000);
-    })();
-  </script>
+  <!-- No script: the page must stay loaded so the relay service keeps running.
+       history.back() unloads the module and kills the service on this platform. -->
 </body>
 </html>
