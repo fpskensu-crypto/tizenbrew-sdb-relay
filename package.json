@@ -5,6 +5,6 @@
   "license": "MIT",
   "packageType": "app",
   "appName": "SDB Relay",
-  "appPath": "app/index.html",
+  "appPath": "index.html",
   "serviceFile": "service.js"
 }
