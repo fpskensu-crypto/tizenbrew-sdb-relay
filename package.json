@@ -2,10 +2,9 @@
   "name": "tizenbrew-sdb-relay",
   "version": "1.0.0",
   "description": "Forwards LAN sdb connections to the TV's loopback sdbd, so a dev PC can connect while Host PC IP stays 127.0.0.1 for TizenBrew.",
+  "license": "MIT",
   "packageType": "app",
   "appName": "SDB Relay",
-  "appPath": "app/index.html",
-  "serviceFile": "service.js",
-  "keys": [],
-  "license": "MIT"
+  "appPath": "index.html",
+  "serviceFile": "service.js"
 }
